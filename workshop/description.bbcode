@@ -1,0 +1,39 @@
+[h1]Fleet Leader Fix[/h1]
+
+Fixes missions that stay "in transit" forever, with the progress tooltip climbing past 100% (115%, 143%, 230%...) and the fleet never arriving. Saving and reloading "resets" such a mission: the cargo appears at the destination but the ships are back at the origin.
+
+It shows up most with solar sails, because those are usually sent in large fleets, but any ship can be affected.
+
+[h2]What's broken[/h2]
+When you send several ships together, only the first couple of followers are drawn in formation. The rest are parked: the game switches off their per-frame update, since they simply ride along with the leader. When the fleet lands, those followers are released, but their update is never switched back on.
+
+That's harmless until one of those ships [b]leads[/b] a later mission. It launches, but without its update running it never leaves the launch phase, so it never flies or lands. The mission's arrival date passes and the progress keeps counting up.
+
+On reload, the game marks any mission past its arrival date as complete. That delivers the cargo, but nothing moves the ships, which is why they appear at the origin.
+
+[h2]The fix[/h2]
+One rule: a ship that is launching, flying or landing always has its update switched on. Parked followers are left alone, so the original optimisation still applies.
+
+[h2]Requirements[/h2]
+[list]
+[*][b]BepInEx 5[/b] (x64) installed in the game folder. Follow the official guide: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3838923827]How to install BepInEx[/url]
+[/list]
+No other dependencies.
+
+[h2]Installation[/h2]
+[olist]
+[*]Install BepInEx 5 (see above) and launch the game once.
+[*]Subscribe to this mod.
+[*]Start the game, then quit it. The game copies subscribed mods into [i]BepInEx\plugins[/i] when it closes.
+[*]Start the game again. The mod is now active.
+[/olist]
+To check that it's working, open [i]BepInEx\LogOutput.log[/i]. Each time it rescues a ship you'll see a line like [i]Re-enabled spacecraft 79 'Daedalus' entering Launch[/i].
+
+[h2]Compatibility[/h2]
+[list]
+[*]Safe to add to or remove from an existing save. Nothing is written to save files.
+[*]Missions that are [b]already[/b] stuck are not rescued in place. Reload to let the game complete them, then send the ships again; new launches fly normally.
+[*]If an official patch fixes the bug, this mod finds nothing to do.
+[/list]
+
+Source: [url=https://github.com/caethan/solar-expanse-fleet-leader-fix]github.com/caethan/solar-expanse-fleet-leader-fix[/url]

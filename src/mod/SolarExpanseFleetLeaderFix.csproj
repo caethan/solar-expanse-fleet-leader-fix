@@ -35,7 +35,8 @@
   <Target Name="CopyToBepInExPlugins" AfterTargets="Build"
           Condition="'$(TargetFramework)' == 'net472'">
     <MakeDir Directories="$(BepInExPluginsDir)" />
-    <Copy SourceFiles="$(OutputPath)SolarExpanseFleetLeaderFix.dll"
+    <!-- The preview must sit next to the DLL and share its base name for the Workshop uploader to find it. -->
+    <Copy SourceFiles="$(OutputPath)SolarExpanseFleetLeaderFix.dll;$(MSBuildProjectDirectory)/../../workshop/SolarExpanseFleetLeaderFix.png"
           DestinationFolder="$(BepInExPluginsDir)"
           OverwriteReadOnlyFiles="true" />
     <Message Text="Installed -> $(BepInExPluginsDir)" Importance="High" />

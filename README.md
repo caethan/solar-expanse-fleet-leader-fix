@@ -39,3 +39,14 @@ behaviour above); from then on, new launches fly normally.
 ```
 
 Installs into `BepInEx/plugins/SolarExpanseFleetLeaderFix/`.
+
+## Steam Workshop
+
+The game's built-in mod tool (Mods menu) uploads the whole `BepInEx/plugins/SolarExpanseFleetLeaderFix/`
+folder, so the build installs there and that folder holds only the DLL and the preview image.
+
+- **Title** comes from the `BepInPlugin` name ("Fleet Leader Fix") and is set only on the first upload.
+- **Preview** is `workshop/SolarExpanseFleetLeaderFix.png`. The uploader finds it by the DLL's base name,
+  and it must stay under 1 MB. Regenerate it with `python workshop/make_preview.py`.
+- **Description** is set to just `Version: x.y.z` by the uploader. Paste `workshop/description.bbcode`
+  into the Workshop page afterwards.
